@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E.M.G Maçonnerie - L'art de bâtir avec passion | Saint-Étienne</title>
+    <meta name="description" content="E.M.G Maçonnerie, entreprise de maçonnerie générale à Saint-Étienne (42000). Construction neuve, rénovation, extension, enduits, terrassement. Devis gratuit.">
+    <meta name="keywords" content="maçonnerie, maçon Saint-Étienne, construction, rénovation, extension, bâtiment, Loire 42">
+    <meta name="author" content="E.M.G Maçonnerie">
+    <meta property="og:title" content="E.M.G Maçonnerie - L'art de bâtir avec passion">
+    <meta property="og:description" content="Entreprise de maçonnerie générale à Saint-Étienne. Construction neuve, rénovation, extension.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"LocalBusiness","name":"E.M.G Maçonnerie","description":"Entreprise de maçonnerie générale à Saint-Étienne","address":{"@type":"PostalAddress","streetAddress":"23 Rue Desjoyaux","addressLocality":"Saint-Étienne","postalCode":"42000","addressCountry":"FR"},"telephone":"+33601358324","openingHours":["Mo-Fr 00:00-23:59"],"url":"https://emg-maconnerie.fr","priceRange":"€€","areaServed":"Saint-Étienne et alentours"}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root{--primary:#C75B39;--primary-dark:#A8482A;--secondary:#3D3D3D;--accent:#E8DCC4;--bg:#F5F3EF;--text:#2C2C2C;--text-light:#6B6B6B;--white:#FFFFFF;--shadow:0 4px 20px rgba(0,0,0,0.08);--shadow-lg:0 10px 40px rgba(0,0,0,0.12)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+        body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;line-height:1.6}
+        h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700}
+
+        #loader{position:fixed;inset:0;z-index:9999;background:var(--secondary);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s,visibility 0.8s}
+        #loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .brick-stack{display:flex;flex-direction:column;align-items:center;gap:4px}
+        .brick{width:60px;height:20px;background:var(--primary);border-radius:3px;animation:brickFall 0.6s ease forwards;opacity:0;transform:translateY(-40px)}
+        .brick:nth-child(1){animation-delay:0.2s;width:60px}
+        .brick:nth-child(2){animation-delay:0.5s;width:50px;margin-left:10px}
+        .brick:nth-child(3){animation-delay:0.8s;width:55px}
+        .brick:nth-child(4){animation-delay:1.1s;width:45px;margin-left:15px}
+        .brick:nth-child(5){animation-delay:1.4s;width:50px}
+        @keyframes brickFall{to{opacity:1;transform:translateY(0)}}
+        .loader-text{margin-top:30px;color:var(--white);font-family:'Montserrat',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:3px}
+        .loader-sub{color:var(--accent);font-size:0.85rem;margin-top:8px;letter-spacing:2px}
+
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;transition:all 0.4s}
+        .navbar.scrolled{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);box-shadow:var(--shadow);padding:12px 5%}
+        .navbar.scrolled .logo-text{color:var(--secondary)}
+        .navbar.scrolled .nav-link{color:var(--text)}
+        .navbar.scrolled .hamburger span{background:var(--secondary)}
+
+        .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+        .logo-icon{width:45px;height:45px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center}
+        .logo-icon::before{content:'EMG';color:var(--white);font-family:'Montserrat',sans-serif;font-weight:800;font-size:0.75rem;letter-spacing:1px}
+        .logo-text{color:var(--white);font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;transition:color 0.3s}
+        .logo-text span{display:block;font-size:0.7rem;font-weight:400;opacity:0.8;letter-spacing:1px}
+
+        .nav-links{display:flex;gap:35px;list-style:none}
+        .nav-link{color:var(--white);text-decoration:none;font-size:0.9rem;font-weight:500;position:relative;transition:color 0.3s}
+        .nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:width 0.3s}
+        .nav-link:hover::after{width:100%}
+
+        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+        .hamburger span{width:28px;height:2px;background:var(--white);transition:all 0.3s;border-radius:2px}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+        .mobile-menu{position:fixed;top:0;right:-100%;width:80%;max-width:350px;height:100vh;background:var(--white);z-index:999;padding:100px 40px;transition:right 0.4s;box-shadow:-10px 0 30px rgba(0,0,0,0.1)}
+        .mobile-menu.active{right:0}
+        .mobile-menu .nav-link{color:var(--text);display:block;padding:15px 0;font-size:1.1rem;border-bottom:1px solid #eee}
+        .mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:998;opacity:0;visibility:hidden;transition:all 0.3s}
+        .mobile-overlay.active{opacity:1;visibility:visible}
+
+        section{min-height:100vh;scroll-snap-align:start;position:relative}
+
+        .hero{height:100vh;background:linear-gradient(135deg,rgba(61,61,61,0.85) 0%,rgba(61,61,61,0.6) 100%),url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,var(--bg),transparent)}
+        .hero-content{position:relative;z-index:2;max-width:900px;padding:0 20px;animation:fadeInUp 1s ease 2s both}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+        .hero-badge{display:inline-block;background:rgba(199,91,57,0.2);border:1px solid var(--primary);color:var(--primary);padding:8px 20px;border-radius:30px;font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:25px}
+        .hero h1{color:var(--white);font-size:clamp(2rem,5vw,4rem);font-weight:800;line-height:1.1;margin-bottom:20px;text-shadow:0 2px 20px rgba(0,0,0,0.3)}
+        .hero h1 span{color:var(--primary)}
+        .hero-subtitle{color:rgba(255,255,255,0.85);font-size:clamp(1rem,2vw,1.3rem);max-width:600px;margin:0 auto 40px;line-height:1.7}
+        .hero-buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+        .btn{padding:16px 36px;border-radius:50px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.95rem;text-decoration:none;cursor:pointer;border:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:10px}
+        .btn-primary{background:var(--primary);color:var(--white);box-shadow:0 4px 20px rgba(199,91,57,0.4)}
+        .btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(199,91,57,0.5)}
+        .btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.4)}
+        .btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,0.1)}
+        .scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite}
+        @keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-15px)}60%{transform:translateX(-50%) translateY(-8px)}}
+        .scroll-indicator svg{width:30px;height:30px;stroke:var(--white);stroke-width:2;fill:none}
+
+        .presentation{padding:120px 5%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1400px;margin:0 auto}
+        .section-label{color:var(--primary);font-weight:600;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:15px}
+        .section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--secondary);line-height:1.2;margin-bottom:25px}
+        .section-text{color:var(--text-light);font-size:1.05rem;line-height:1.8;margin-bottom:35px}
+        .values-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+        .value-card{display:flex;align-items:flex-start;gap:15px;padding:20px;background:var(--white);border-radius:12px;box-shadow:var(--shadow);transition:transform 0.3s}
+        .value-card:hover{transform:translateY(-5px)}
+        .value-icon{width:45px;height:45px;min-width:45px;background:rgba(199,91,57,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+        .value-card h4{font-size:0.95rem;color:var(--secondary);margin-bottom:4px}
+        .value-card p{font-size:0.8rem;color:var(--text-light)}
+        .pres-image{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+        .pres-image img{width:100%;height:500px;object-fit:cover;display:block}
+        .pres-image::after{content:'';position:absolute;inset:0;border-radius:20px;border:3px solid var(--primary);transform:translate(15px,15px);z-index:-1}
+
+        .prestations{padding:120px 5%;background:var(--white)}
+        .prestations-header{text-align:center;max-width:600px;margin:0 auto 60px}
+        .presta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;max-width:1400px;margin:0 auto}
+        .presta-card{position:relative;border-radius:16px;overflow:hidden;height:320px;cursor:pointer;box-shadow:var(--shadow)}
+        .presta-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+        .presta-card:hover img{transform:scale(1.1)}
+        .presta-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.2) 50%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:30px;transition:background 0.3s}
+        .presta-card:hover .presta-overlay{background:linear-gradient(to top,rgba(199,91,57,0.9) 0%,rgba(199,91,57,0.4) 100%)}
+        .presta-icon{width:50px;height:50px;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:15px}
+        .presta-card h3{color:var(--white);font-size:1.3rem;margin-bottom:8px}
+        .presta-card p{color:rgba(255,255,255,0.8);font-size:0.9rem;line-height:1.5;opacity:0;transform:translateY(10px);transition:all 0.3s 0.1s}
+        .presta-card:hover p{opacity:1;transform:translateY(0)}
+
+        .galerie{padding:120px 5%;background:var(--bg)}
+        .galerie-header{text-align:center;max-width:600px;margin:0 auto 50px}
+        .galerie-filters{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+        .filter-btn{padding:10px 25px;border-radius:30px;border:2px solid #ddd;background:var(--white);color:var(--text);font-family:'Montserrat',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;transition:all 0.3s}
+        .filter-btn.active,.filter-btn:hover{background:var(--primary);color:var(--white);border-color:var(--primary)}
+        .galerie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;max-width:1400px;margin:0 auto}
+        .galerie-item{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+        .galerie-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+        .galerie-item:hover img{transform:scale(1.08)}
+        .galerie-item-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s}
+        .galerie-item:hover .galerie-item-overlay{opacity:1}
+        .galerie-item-overlay span{color:var(--white);font-size:2rem}
+        .lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.3s}
+        .lightbox.active{opacity:1;visibility:visible}
+        .lightbox img{max-width:90%;max-height:85vh;border-radius:8px;object-fit:contain}
+        .lightbox-close{position:absolute;top:30px;right:30px;color:var(--white);font-size:2.5rem;cursor:pointer;background:none;border:none}
+
+        .avis{padding:120px 5%;background:var(--white)}
+        .avis-header{text-align:center;max-width:600px;margin:0 auto 60px}
+        .avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1200px;margin:0 auto}
+        .avis-card{background:var(--bg);border-radius:16px;padding:35px;position:relative;box-shadow:var(--shadow);transition:transform 0.3s}
+        .avis-card:hover{transform:translateY(-5px)}
+        .avis-card::before{content:'"';position:absolute;top:15px;right:25px;font-size:5rem;color:var(--primary);opacity:0.15;font-family:Georgia,serif;line-height:1}
+        .avis-stars{color:#FFB800;font-size:1.1rem;margin-bottom:15px}
+        .avis-text{font-style:italic;color:var(--text);line-height:1.7;margin-bottom:20px;font-size:0.95rem}
+        .avis-author{display:flex;align-items:center;gap:12px}
+        .avis-avatar{width:45px;height:45px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:0.9rem}
+        .avis-author-info h4{font-size:0.95rem;color:var(--secondary)}
+        .avis-author-info p{font-size:0.8rem;color:var(--text-light)}
+
+        .devis{padding:120px 5%;background:linear-gradient(135deg,var(--secondary) 0%,#2a2a2a 100%);position:relative;overflow:hidden}
+        .devis::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:var(--primary);opacity:0.05;border-radius:50%}
+        .devis-container{max-width:800px;margin:0 auto;position:relative;z-index:1}
+        .devis-header{text-align:center;margin-bottom:50px}
+        .devis-header .section-label{color:var(--primary)}
+        .devis-header .section-title{color:var(--white)}
+        .devis-header .section-text{color:rgba(255,255,255,0.7)}
+        .wizard{background:var(--white);border-radius:20px;padding:50px;box-shadow:var(--shadow-lg)}
+        .wizard-step{display:none}
+        .wizard-step.active{display:block;animation:fadeIn 0.4s}
+        @keyframes fadeIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+        .wizard-progress{display:flex;gap:8px;margin-bottom:40px}
+        .progress-dot{flex:1;height:4px;background:#eee;border-radius:2px;transition:background 0.3s}
+        .progress-dot.active{background:var(--primary)}
+        .wizard h3{font-size:1.3rem;color:var(--secondary);margin-bottom:25px}
+        .option-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:30px}
+        .option-btn{padding:20px;border:2px solid #eee;border-radius:12px;background:var(--white);cursor:pointer;text-align:center;transition:all 0.3s;font-family:'Open Sans',sans-serif;font-size:0.95rem;color:var(--text)}
+        .option-btn:hover,.option-btn.selected{border-color:var(--primary);background:rgba(199,91,57,0.05);color:var(--primary)}
+        .form-group{margin-bottom:25px}
+        .form-group label{display:block;margin-bottom:8px;font-weight:600;color:var(--secondary);font-size:0.9rem}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 18px;border:2px solid #eee;border-radius:10px;font-family:'Open Sans',sans-serif;font-size:0.95rem;color:var(--text);transition:border-color 0.3s}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--primary)}
+        .form-group textarea{min-height:120px;resize:vertical}
+        .wizard-buttons{display:flex;gap:15px;justify-content:flex-end;margin-top:30px}
+        .btn-secondary{background:#eee;color:var(--text);padding:14px 28px}
+        .btn-secondary:hover{background:#ddd}
+        .wizard-confirmation{text-align:center;padding:40px 20px}
+        .wizard-confirmation .check-icon{width:80px;height:80px;background:#4CAF50;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 25px;color:var(--white);font-size:2.5rem;animation:scaleIn 0.5s ease}
+        @keyframes scaleIn{from{transform:scale(0)}to{transform:scale(1)}}
+        .wizard-confirmation h3{color:var(--secondary);margin-bottom:10px}
+        .wizard-confirmation p{color:var(--text-light)}
+
+        .contact{padding:120px 5%;background:var(--bg)}
+        .contact-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+        .contact-info h2{font-size:2rem;color:var(--secondary);margin-bottom:15px}
+        .contact-info>p{color:var(--text-light);margin-bottom:40px}
+        .contact-item{display:flex;align-items:flex-start;gap:20px;margin-bottom:30px;padding:25px;background:var(--white);border-radius:12px;box-shadow:var(--shadow);transition:transform 0.3s}
+        .contact-item:hover{transform:translateX(5px)}
+        .contact-icon{width:50px;height:50px;min-width:50px;background:rgba(199,91,57,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+        .contact-item h4{font-size:1rem;color:var(--secondary);margin-bottom:4px}
+        .contact-item p,.contact-item a{color:var(--text-light);font-size:0.95rem;text-decoration:none;transition:color 0.3s}
+        .contact-item a:hover{color:var(--primary)}
+        .contact-map{border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);height:100%;min-height:400px}
+        .contact-map iframe{width:100%;height:100%;border:none;min-height:400px}
+
+        .footer{background:var(--secondary);color:var(--white);padding:60px 5% 30px}
+        .footer-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:40px}
+        .footer-brand .logo-icon{margin-bottom:20px}
+        .footer-brand p{color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.7}
+        .footer-brand .slogan{color:var(--primary);font-style:italic;margin-top:10px;font-weight:600}
+        .footer h4{color:var(--white);font-size:1rem;margin-bottom:20px}
+        .footer-links{list-style:none}
+        .footer-links li{margin-bottom:12px}
+        .footer-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.9rem;transition:color 0.3s}
+        .footer-links a:hover{color:var(--primary)}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:25px;text-align:center;color:rgba(255,255,255,0.5);font-size:0.85rem}
+
+        .reveal{opacity:0;transform:translateY(40px);transition:all 0.8s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+
+        @media(max-width:1024px){.presentation{grid-template-columns:1fr;gap:50px}.contact-container{grid-template-columns:1fr}.footer-container{grid-template-columns:1fr 1fr}}
+        @media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.hero h1{font-size:2rem}.values-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:1fr}.footer-container{grid-template-columns:1fr;gap:30px}.wizard{padding:30px 20px}section{min-height:auto;padding:80px 5%}.presta-grid{grid-template-columns:1fr}.galerie-grid{grid-template-columns:1fr}.avis-grid{grid-template-columns:1fr}}
+        ::-webkit-scrollbar{width:8px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
+    </style>
+</head>
+<body>
+    <div id="loader">
+        <div class="brick-stack">
+            <div class="brick"></div>
+            <div class="brick"></div>
+            <div class="brick"></div>
+            <div class="brick"></div>
+            <div class="brick"></div>
+        </div>
+        <div class="loader-text">E.M.G</div>
+        <div class="loader-sub">MACONNERIE</div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="logo">
+            <div class="logo-icon"></div>
+            <div class="logo-text">E.M.G Maconnerie<span>L'art de batir avec passion</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#presentation" class="nav-link">A propos</a></li>
+            <li><a href="#prestations" class="nav-link">Prestations</a></li>
+            <li><a href="#galerie" class="nav-link">Realisations</a></li>
+            <li><a href="#avis" class="nav-link">Avis</a></li>
+            <li><a href="#devis" class="nav-link">Devis</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#presentation" class="nav-link">A propos</a>
+        <a href="#prestations" class="nav-link">Prestations</a>
+        <a href="#galerie" class="nav-link">Realisations</a>
+        <a href="#avis" class="nav-link">Avis clients</a>
+        <a href="#devis" class="nav-link">Demander un devis</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Maconnerie generale - Saint-Etienne</div>
+            <h1>E.M.G Maconnerie<br><span>L'art de batir avec passion</span></h1>
+            <p class="hero-subtitle">Entreprise de maconnerie generale a Saint-Etienne. Construction neuve, renovation, extension. Votre projet, notre expertise.</p>
+            <div class="hero-buttons">
+                <a href="#devis" class="btn btn-primary"><span>📋</span> Demander un devis gratuit</a>
+                <a href="#galerie" class="btn btn-outline"><span>🏗️</span> Decouvrir nos realisations</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"><svg viewBox="0 0 24 24"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg></div>
+    </section>
+
+    <section class="presentation" id="presentation">
+        <div class="reveal">
+            <div class="section-label">Qui sommes-nous</div>
+            <h2 class="section-title">Votre macon de confiance a Saint-Etienne</h2>
+            <p class="section-text">E.M.G Maconnerie est une entreprise artisanale basee au coeur de Saint-Etienne. Forts de plusieurs annees d'experience dans le batiment, nous mettons notre savoir-faire au service de vos projets de construction, renovation et extension. Chaque chantier est pour nous une nouvelle opportunite de demontrer notre engagement pour la qualite, la precision et la satisfaction client.</p>
+            <div class="values-grid">
+                <div class="value-card"><div class="value-icon">🏗️</div><div><h4>Construction neuve & renovation</h4><p>Tous types de projets</p></div></div>
+                <div class="value-card"><div class="value-icon">⏱️</div><div><h4>Respect des delais</h4><p>Planning rigoureux</p></div></div>
+                <div class="value-card"><div class="value-icon">✅</div><div><h4>Devis gratuit & transparent</h4><p>Sans engagement</p></div></div>
+                <div class="value-card"><div class="value-icon">🛡️</div><div><h4>Assurance decennale</h4><p>Garantie tranquillite</p></div></div>
+            </div>
+        </div>
+        <div class="pres-image reveal"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="Macon professionnel au travail"></div>
+    </section>
+
+    <section class="prestations" id="prestations">
+        <div class="prestations-header reveal">
+            <div class="section-label">Nos services</div>
+            <h2 class="section-title">Nos prestations</h2>
+            <p class="section-text">De la fondation a la finition, nous accompagnons vos projets avec expertise et professionnalisme.</p>
+        </div>
+        <div class="presta-grid">
+            <div class="presta-card reveal"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Construction neuve"><div class="presta-overlay"><div class="presta-icon">🏠</div><h3>Construction neuve</h3><p>Maisons individuelles, extensions, garages. Nous construisons votre projet de A a Z avec des materiaux de qualite.</p></div></div>
+            <div class="presta-card reveal"><img src="https://images.unsplash.com/photo-1518005068251-37900150dfca?w=600&q=80" alt="Maconnerie traditionnelle"><div class="presta-overlay"><div class="presta-icon">🧱</div><h3>Maconnerie traditionnelle</h3><p>Murs, murets, clotures, dallage. L'art de la pierre et de la brique pour des ouvrages durables.</p></div></div>
+            <div class="presta-card reveal"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Renovation"><div class="presta-overlay"><div class="presta-icon">🔨</div><h3>Renovation & rehabilitation</h3><p>Renovation complete, ouverture de murs, transformation d'espaces. Donnez une seconde vie a votre habitat.</p></div></div>
+            <div class="presta-card reveal"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Terrassement"><div class="presta-overlay"><div class="presta-icon">🚜</div><h3>Terrassement & fondations</h3><p>Preparation de terrain, fondations, vide sanitaire. Les bases solides de votre construction.</p></div></div>
+            <div class="presta-card reveal"><img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=600&q=80" alt="Enduits et facades"><div class="presta-overlay"><div class="presta-icon">🎨</div><h3>Enduits & facades</h3><p>Crepi, ravalement, enduit interieur. Finitions esthetiques et protectrices pour vos murs.</p></div></div>
+            <div class="presta-card reveal"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80" alt="Amenagement exterieur"><div class="presta-overlay"><div class="presta-icon">🌿</div><h3>Amenagement exterieur</h3><p>Terrasses, allees, piscines maconnees. Creez votre espace de vie exterieur sur mesure.</p></div></div>
+        </div>
+    </section>
+
+    <section class="galerie" id="galerie">
+        <div class="galerie-header reveal">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Nos realisations</h2>
+            <p class="section-text">Decouvrez quelques-uns de nos chantiers recents a Saint-Etienne et dans la Loire.</p>
+        </div>
+        <div class="galerie-filters reveal">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="construction">Construction neuve</button>
+            <button class="filter-btn" data-filter="renovation">Renovation</button>
+            <button class="filter-btn" data-filter="exterieur">Exterieur</button>
+        </div>
+        <div class="galerie-grid">
+            <div class="galerie-item reveal" data-category="construction" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Maison neuve moderne"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="renovation" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Renovation interieure"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="exterieur" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80" alt="Terrasse maconnee"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="construction" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Extension maison"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="renovation" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=600&q=80" alt="Renovation facade"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="exterieur" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80" alt="Mur en pierre"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="construction" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80" alt="Chantier construction"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="exterieur" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=600&q=80" alt="Amenagement exterieur"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+            <div class="galerie-item reveal" data-category="renovation" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80" alt="Renovation complete"><div class="galerie-item-overlay"><span>🔍</span></div></div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="lightbox-close">&times;</button><img src="" alt="" id="lightboxImg"></div>
+
+    <section class="avis" id="avis">
+        <div class="avis-header reveal">
+            <div class="section-label">Temoignages</div>
+            <h2 class="section-title">Ils nous ont fait confiance</h2>
+            <p class="section-text">La satisfaction de nos clients est notre meilleure recompense.</p>
+        </div>
+        <div class="avis-grid">
+            <div class="avis-card reveal"><div class="avis-stars">⭐⭐⭐⭐⭐</div><p class="avis-text">Entreprise serieuse, conseillons vivement. Travail soigne et equipe tres professionnelle.</p><div class="avis-author"><div class="avis-avatar">BS</div><div class="avis-author-info"><h4>Bulent Secgin</h4><p>Saint-Etienne</p></div></div></div>
+            <div class="avis-card reveal"><div class="avis-stars">⭐⭐⭐⭐⭐</div><p class="avis-text">Professionnel. Intervention rapide et de qualite. Je referai appel a eux sans hesiter.</p><div class="avis-author"><div class="avis-avatar">MY</div><div class="avis-author-info"><h4>Mustafa Yavuz</h4><p>Saint-Etienne</p></div></div></div>
+            <div class="avis-card reveal"><div class="avis-stars">⭐⭐⭐⭐⭐</div><p class="avis-text">Travail impeccable, equipe ponctuelle et propre. Notre extension est magnifique ! Merci a toute l'equipe E.M.G.</p><div class="avis-author"><div class="avis-avatar">ML</div><div class="avis-author-info"><h4>Marie L.</h4><p>Saint-Etienne</p></div></div></div>
+            <div class="avis-card reveal"><div class="avis-stars">⭐⭐⭐⭐⭐</div><p class="avis-text">Devis clair, pas de mauvaise surprise. Le chantier a ete mene dans les temps. Je recommande les yeux fermes.</p><div class="avis-author"><div class="avis-avatar">JP</div><div class="avis-author-info"><h4>Jean-Pierre D.</h4><p>La Talaudiere</p></div></div></div>
+            <div class="avis-card reveal"><div class="avis-stars">⭐⭐⭐⭐⭐</div><p class="avis-text">Maconnerie de qualite, tres bon rapport qualite-prix. Ma terrasse en pierre est exactement ce que je voulais.</p><div class="avis-author"><div class="avis-avatar">KB</div><div class="avis-author-info"><h4>Karim B.</h4><p>Saint-Etienne</p></div></div></div>
+        </div>
+    </section>
+
+    <section class="devis" id="devis">
+        <div class="devis-container">
+            <div class="devis-header reveal">
+                <div class="section-label">Devis gratuit</div>
+                <h2 class="section-title">Demandez votre devis gratuit</h2>
+                <p class="section-text">Decrivez-nous votre projet, nous vous recontactons sous 24h.</p>
+            </div>
+            <div class="wizard reveal">
+                <div class="wizard-progress"><div class="progress-dot active"></div><div class="progress-dot"></div><div class="progress-dot"></div><div class="progress-dot"></div></div>
+                <form id="devisForm" onsubmit="return false;">
+                    <div class="wizard-step active" data-step="1">
+                        <h3>Quel type de projet ?</h3>
+                        <div class="option-grid">
+                            <button type="button" class="option-btn" onclick="selectOption(this,'type','construction')">🏠 Construction neuve</button>
+                            <button type="button" class="option-btn" onclick="selectOption(this,'type','renovation')">🔨 Renovation</button>
+                            <button type="button" class="option-btn" onclick="selectOption(this,'type','extension')">🏗️ Extension</button>
+                            <button type="button" class="option-btn" onclick="selectOption(this,'type','autre')">📋 Autre</button>
+                        </div>
+                        <div class="wizard-buttons"><button type="button" class="btn btn-primary" onclick="nextStep()">Suivant →</button></div>
+                    </div>
+                    <div class="wizard-step" data-step="2">
+                        <h3>Decrivez votre projet</h3>
+                        <div class="form-group"><label for="description">Decrivez votre projet (surface, etages, materiaux souhaites...)</label><textarea id="description" placeholder="Ex: Construction d'une maison de 120m2 sur 2 niveaux, terrain plat..."></textarea></div>
+                        <div class="wizard-buttons"><button type="button" class="btn btn-secondary" onclick="prevStep()">← Retour</button><button type="button" class="btn btn-primary" onclick="nextStep()">Suivant →</button></div>
+                    </div>
+                    <div class="wizard-step" data-step="3">
+                        <h3>Localisation & delai</h3>
+                        <div class="form-group"><label for="ville">Ville / Code postal</label><input type="text" id="ville" placeholder="Ex: Saint-Etienne 42000"></div>
+                        <div class="form-group"><label for="delai">Delai souhaite</label><select id="delai"><option value="">Selectionnez...</option><option value="immediate">Des que possible</option><option value="3mois">Dans 3 mois</option><option value="6mois">Dans 6 mois</option><option value="plus">Plus tard</option></select></div>
+                        <div class="wizard-buttons"><button type="button" class="btn btn-secondary" onclick="prevStep()">← Retour</button><button type="button" class="btn btn-primary" onclick="nextStep()">Suivant →</button></div>
+                    </div>
+                    <div class="wizard-step" data-step="4">
+                        <h3>Vos coordonnees</h3>
+                        <div class="form-group"><label for="nom">Nom</label><input type="text" id="nom" placeholder="Votre nom"></div>
+                        <div class="form-group"><label for="prenom">Prenom</label><input type="text" id="prenom" placeholder="Votre prenom"></div>
+                        <div class="form-group"><label for="telephone">Telephone</label><input type="tel" id="telephone" placeholder="06 01 02 03 04"></div>
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="votre@email.fr"></div>
+                        <div class="form-group"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:400;"><input type="checkbox" id="consent" style="width:auto;"> J'accepte d'etre contacte par E.M.G Maconnerie</label></div>
+                        <div class="wizard-buttons"><button type="button" class="btn btn-secondary" onclick="prevStep()">← Retour</button><button type="button" class="btn btn-primary" onclick="submitDevis()">Envoyer ma demande ✓</button></div>
+                    </div>
+                    <div class="wizard-step" data-step="5">
+                        <div class="wizard-confirmation"><div class="check-icon">✓</div><h3>Merci !</h3><p>Votre demande de devis a bien ete envoyee.<br>Nous vous rappelons sous 24h.</p><br><a href="#hero" class="btn btn-primary">Retour a l'accueil</a></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <div class="section-label">Contact</div>
+                <h2>Contactez-nous</h2>
+                <p>Besoin d'un renseignement ? N'hesitez pas a nous contacter.</p>
+                <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Telephone</h4><a href="tel:+33601358324">06 01 35 83 24</a></div></div>
+                <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Adresse</h4><p>23 Rue Desjoyaux, 42000 Saint-Etienne</p></div></div>
+                <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Horaires</h4><p>Lundi - Vendredi : 24h/24<br>Samedi & Dimanche : Ferme</p></div></div>
+                <div class="contact-item"><div class="contact-icon">✉️</div><div><h4>Email</h4><a href="mailto:contact@emg-maconnerie.fr">contact@emg-maconnerie.fr</a></div></div>
+            </div>
+            <div class="contact-map reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2784.123!2d4.387!3d45.439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f5a9!2s23+Rue+Desjoyaux%2C+42000+Saint-%C3%89tienne!5e0!3m2!1sfr!2sfr!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-icon"></div>
+                <p>E.M.G Maconnerie, votre partenaire construction a Saint-Etienne. Devis gratuit, intervention rapide.</p>
+                <p class="slogan">"L'art de batir avec passion"</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#presentation">A propos</a></li>
+                    <li><a href="#prestations">Prestations</a></li>
+                    <li><a href="#galerie">Realisations</a></li>
+                    <li><a href="#devis">Devis</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#prestations">Construction neuve</a></li>
+                    <li><a href="#prestations">Renovation</a></li>
+                    <li><a href="#prestations">Extension</a></li>
+                    <li><a href="#prestations">Enduits & facades</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Mentions legales</a></li>
+                    <li><a href="#">Politique de confidentialite</a></li>
+                    <li><a href="#">CGV</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 E.M.G Maconnerie - Tous droits reserves | Site realise avec ❤️ a Saint-Etienne</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loader
+        window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},2500)});
+
+        // Navbar scroll
+        const navbar=document.getElementById('navbar');
+        window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>100)});
+
+        // Mobile menu
+        const hamburger=document.getElementById('hamburger');
+        const mobileMenu=document.getElementById('mobileMenu');
+        const mobileOverlay=document.getElementById('mobileOverlay');
+        hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileMenu.classList.toggle('active');mobileOverlay.classList.toggle('active')});
+        mobileOverlay.addEventListener('click',()=>{hamburger.classList.remove('active');mobileMenu.classList.remove('active');mobileOverlay.classList.remove('active')});
+        document.querySelectorAll('.mobile-menu .nav-link').forEach(link=>{link.addEventListener('click',()=>{hamburger.classList.remove('active');mobileMenu.classList.remove('active');mobileOverlay.classList.remove('active')})});
+
+        // Scroll reveal
+        const reveals=document.querySelectorAll('.reveal');
+        const revealObserver=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')})},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+        reveals.forEach(el=>revealObserver.observe(el));
+
+        // Gallery filters
+        const filterBtns=document.querySelectorAll('.filter-btn');
+        const galerieItems=document.querySelectorAll('.galerie-item');
+        filterBtns.forEach(btn=>{btn.addEventListener('click',()=>{filterBtns.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.filter;galerieItems.forEach(item=>{if(filter==='all'||item.dataset.category===filter){item.style.display='block';setTimeout(()=>item.style.opacity='1',10)}else{item.style.opacity='0';setTimeout(()=>item.style.display='none',300)}})})});
+
+        // Lightbox
+        const lightbox=document.getElementById('lightbox');
+        const lightboxImg=document.getElementById('lightboxImg');
+        function openLightbox(el){const img=el.querySelector('img');lightboxImg.src=img.src;lightboxImg.alt=img.alt;lightbox.classList.add('active');document.body.style.overflow='hidden'}
+        function closeLightbox(){lightbox.classList.remove('active');document.body.style.overflow=''}
+        document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeLightbox()});
+
+        // Wizard devis
+        let currentStep=1;
+        const totalSteps=4;
+        const formData={};
+        function selectOption(btn,field,value){const parent=btn.closest('.option-grid');parent.querySelectorAll('.option-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');formData[field]=value}
+        function updateProgress(){const dots=document.querySelectorAll('.progress-dot');dots.forEach((dot,i)=>dot.classList.toggle('active',i<currentStep))}
+        function nextStep(){if(currentStep<totalSteps){document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.remove('active');currentStep++;document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('active');updateProgress()}}
+        function prevStep(){if(currentStep>1){document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.remove('active');currentStep--;document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('active');updateProgress()}}
+        function submitDevis(){const nom=document.getElementById('nom').value;const prenom=document.getElementById('prenom').value;const telephone=document.getElementById('telephone').value;const consent=document.getElementById('consent').checked;if(!nom||!prenom||!telephone||!consent){alert("Veuillez remplir tous les champs obligatoires et accepter d'etre contacte.");return}formData.description=document.getElementById('description').value;formData.ville=document.getElementById('ville').value;formData.delai=document.getElementById('delai').value;formData.nom=nom;formData.prenom=prenom;formData.telephone=telephone;formData.email=document.getElementById('email').value;console.log('Devis envoye:',formData);document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.remove('active');document.querySelector(`.wizard-step[data-step="5"]`).classList.add('active');updateProgress()}
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){e.preventDefault();const target=document.querySelector(this.getAttribute('href'));if(target)target.scrollIntoView({behavior:'smooth',block:'start'})})});
+
+        // Scroll indicator hide
+        const scrollIndicator=document.querySelector('.scroll-indicator');
+        window.addEventListener('scroll',()=>{scrollIndicator.style.opacity=window.scrollY>100?'0':'1'});
+    </script>
+</body>
+</html>
